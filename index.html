@@ -91,7 +91,7 @@ button:disabled{opacity:.45;cursor:default}
 .strip h2{font-size:21px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bench{display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:0}
 .stage{position:relative;background:var(--desk);display:grid;place-items:center;padding:22px;min-height:0;overflow:hidden}
-.stage canvas{max-width:100%;max-height:100%;background:#fff;box-shadow:0 3px 14px rgb(43 18 51/.25);border-radius:3px}
+.stage canvas{position:absolute;left:18px;top:18px;width:calc(100% - 36px);height:calc(100% - 36px);object-fit:contain}
 #busy{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:var(--on-sun);color:#fff;border-radius:18px;padding:12px 20px;width:min(300px,80%);font:600 16px Fredoka,sans-serif}
 #busy i{display:block;height:7px;border-radius:9px;background:var(--sun);width:5%;margin-top:8px;transition:width .2s}
 .panel{padding:22px;overflow-y:auto;display:flex;flex-direction:column;gap:22px}
@@ -104,7 +104,7 @@ button:disabled{opacity:.45;cursor:default}
 #facts{font:600 19px Fredoka,sans-serif}
 .panel .main{min-height:56px;font-size:19px;margin-top:auto}
 @media(max-width:760px),(orientation:portrait){.bench{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;align-items:end;padding:16px 20px;max-height:56vh}}
-@media(max-width:600px){.panel{grid-template-columns:minmax(0,1fr);gap:12px}#levels{grid-template-columns:repeat(4,1fr)}.seg button{font-size:14px}}
+@media(max-width:600px){.panel{grid-template-columns:minmax(0,1fr);gap:12px}#levels{grid-template-columns:repeat(3,1fr)}.seg button{font-size:14px}}
 </style>
 <main id="make" hidden>
   <div class="strip"><button class="ico quiet" id="makeBack" aria-label="Annulla"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="makeHead">Nuovo disegno</h2></div>
@@ -113,7 +113,7 @@ button:disabled{opacity:.45;cursor:default}
     <div class="panel">
       <div><span class="lab">Anteprima</span><div class="seg" id="modes"><button data-m="color" aria-pressed="true">Finito</button><button data-m="blank" aria-pressed="false">Da colorare</button><button data-m="photo" aria-pressed="false">Foto</button></div></div>
       <div><span class="lab">Difficoltà</span><div class="seg" id="levels"></div></div>
-      <div><label for="nCol">Colori: <span id="nColV"></span></label><input type="range" id="nCol" min="8" max="60" step="2"></div>
+      <div><label for="nCol">Colori: <span id="nColV"></span></label><input type="range" id="nCol" min="8" max="100" step="2"></div>
       <div><label for="title">Nome</label><input id="title" maxlength="60" autocomplete="off"></div>
       <p id="facts"></p>
       <button class="main" id="go" disabled>Inizia a colorare</button>
